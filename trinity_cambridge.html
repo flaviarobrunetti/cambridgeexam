@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta Cambridge – St. Matthew's College</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Merriweather:wght@400;700&display=swap');
+
+  :root {
+    --burgundy: #6B1A2A;
+    --burgundy-light: #8B2A3A;
+    --gold: #B8952A;
+    --gold-light: #D4AF50;
+    --cream: #FAF8F5;
+    --text: #2C2C2C;
+    --gray: #6B7280;
+    --light-gray: #F3F4F6;
+    --border: #E5E0D8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: #EFEFED;
+    color: var(--text);
+    min-height: 100vh;
+    padding: 30px 20px;
+  }
+
+  .page {
+    max-width: 820px;
+    margin: 0 auto;
+    background: white;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+  }
+
+  .header {
+    background: var(--burgundy);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 300px; height: 100%;
+    background: linear-gradient(135deg, transparent 40%, rgba(184,149,42,0.15) 100%);
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 36px 18px;
+  }
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .brand-text h1 {
+    font-family: 'Merriweather', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+  }
+  .brand-text p {
+    font-size: 11px;
+    color: var(--gold-light);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+  .doc-badge {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(184,149,42,0.5);
+    border-radius: 6px;
+    padding: 8px 14px;
+    text-align: right;
+  }
+  .doc-badge span {
+    display: block;
+    color: var(--gold-light);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .doc-badge strong {
+    color: white;
+    font-size: 12px;
+  }
+
+  .header-bottom {
+    background: var(--gold);
+    padding: 10px 36px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .header-bottom .divider {
+    flex: 1;
+    height: 1px;
+    background: rgba(255,255,255,0.4);
+  }
+  .header-bottom span {
+    color: var(--burgundy);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .title-section {
+    padding: 36px 36px 28px;
+    border-bottom: 2px solid var(--border);
+    position: relative;
+  }
+  .doc-type {
+    display: inline-block;
+    background: var(--burgundy);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 3px;
+    margin-bottom: 14px;
+  }
+  .title-section h2 {
+    font-family: 'Merriweather', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--burgundy);
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  .title-section h3 {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--gray);
+    letter-spacing: 0.3px;
+  }
+  .gold-bar {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 5px;
+    background: linear-gradient(to bottom, var(--gold), var(--gold-light));
+  }
+
+  .content { padding: 32px 36px; }
+  .section { margin-bottom: 32px; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid var(--border);
+  }
+  .section-icon {
+    width: 32px; height: 32px;
+    background: var(--burgundy);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 14px;
+  }
+  .section-header h4 {
+    font-family: 'Merriweather', serif;
+    font-size: 14px; font-weight: 700;
+    color: var(--burgundy);
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+
+  p {
+    font-size: 14px; line-height: 1.75;
+    color: #3A3A3A; margin-bottom: 12px;
+  }
+
+  .path-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px; margin: 18px 0;
+  }
+  .path-card {
+    background: var(--light-gray);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 14px 10px;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .path-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: var(--gold);
+  }
+  .path-card.highlight::before { background: var(--burgundy); }
+  .path-card .year { font-size: 11px; font-weight: 700; color: var(--gray); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
+  .path-card .exam { font-size: 13px; font-weight: 700; color: var(--burgundy); margin-bottom: 4px; }
+  .path-card .org { font-size: 11px; color: var(--gray); }
+
+  .obj-list { list-style: none; margin: 12px 0; }
+  .obj-list li {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 10px 14px; margin-bottom: 8px;
+    background: var(--cream); border-radius: 6px;
+    border-left: 3px solid var(--gold);
+    font-size: 13.5px; line-height: 1.6; color: #3A3A3A;
+  }
+  .obj-list li::before { content: '◆'; color: var(--gold); font-size: 8px; margin-top: 5px; flex-shrink: 0; }
+
+  .option-card { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 20px; }
+  .option-header {
+    background: var(--burgundy); color: white;
+    padding: 12px 20px; display: flex; align-items: center; gap: 12px;
+  }
+  .option-num {
+    background: var(--gold); color: var(--burgundy);
+    width: 26px; height: 26px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 13px; flex-shrink: 0;
+  }
+  .option-header h5 { font-size: 13px; font-weight: 700; letter-spacing: 0.3px; }
+  .option-body { padding: 18px 20px; }
+
+  .timeline { margin: 10px 0; }
+  .tl-year { display: flex; gap: 14px; margin-bottom: 14px; align-items: flex-start; }
+  .tl-dot {
+    background: var(--burgundy); color: white;
+    font-size: 11px; font-weight: 700;
+    padding: 3px 8px; border-radius: 4px;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .tl-content { flex: 1; }
+  .tl-content p { margin-bottom: 6px; font-size: 13.5px; }
+  .tl-sub {
+    background: var(--light-gray); border-radius: 6px;
+    padding: 10px 14px; margin-top: 8px;
+  }
+  .tl-sub .course { font-size: 12px; font-weight: 700; color: var(--burgundy); margin-bottom: 4px; }
+  .tl-sub ul { list-style: none; padding: 0; }
+  .tl-sub ul li {
+    font-size: 12.5px; color: #3A3A3A; line-height: 1.6;
+    padding-left: 14px; position: relative;
+    margin: 0; background: none; border: none;
+  }
+  .tl-sub ul li::before { content: '•'; position: absolute; left: 0; color: var(--gold); }
+
+  .projection-box {
+    background: linear-gradient(135deg, var(--burgundy) 0%, #4A0E1A 100%);
+    border-radius: 10px; padding: 24px 28px;
+    color: white; position: relative; overflow: hidden;
+  }
+  .projection-box::before {
+    content: ''; position: absolute;
+    top: -20px; right: -20px;
+    width: 120px; height: 120px;
+    border-radius: 50%; background: rgba(184,149,42,0.15);
+  }
+  .projection-box h5 {
+    font-family: 'Merriweather', serif; font-size: 14px;
+    color: var(--gold-light); margin-bottom: 14px;
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  .projection-box p { color: rgba(255,255,255,0.9); font-size: 13.5px; line-height: 1.7; margin-bottom: 10px; }
+  .proj-flow { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 16px; }
+  .proj-pill {
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(184,149,42,0.4);
+    color: white; font-size: 11px; font-weight: 700;
+    padding: 5px 12px; border-radius: 20px; text-align: center;
+  }
+  .proj-pill.highlight { background: var(--gold); color: var(--burgundy); border-color: var(--gold); }
+  .proj-arrow { color: var(--gold-light); font-size: 14px; }
+
+  .mock-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+  .mock-card {
+    background: var(--cream); border: 1px solid var(--border);
+    border-radius: 8px; padding: 16px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .mock-icon {
+    width: 42px; height: 42px; background: var(--burgundy);
+    border-radius: 8px; display: flex; align-items: center;
+    justify-content: center; font-size: 18px; flex-shrink: 0;
+  }
+  .mock-card .course-lbl { font-size: 11px; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+  .mock-card .course-name { font-size: 15px; font-weight: 700; color: var(--burgundy); margin-top: 2px; }
+  .mock-card .course-detail { font-size: 12px; color: var(--gray); margin-top: 2px; }
+
+  .section-divider { height: 1px; background: linear-gradient(to right, var(--gold), transparent); margin: 8px 0 28px; }
+
+  .footer {
+    background: var(--burgundy); padding: 16px 36px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer p { color: rgba(255,255,255,0.6); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; margin: 0; }
+  .footer-bar { width: 60px; height: 2px; background: var(--gold); border-radius: 2px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="header-top">
+      <div class="header-brand">
+        <div class="brand-text">
+          <h1>St. Matthew's College</h1>
+          <p>Junior School</p>
+        </div>
+      </div>
+      <div class="doc-badge">
+        <span>Documento interno</span>
+        <strong>Junio 2026</strong>
+      </div>
+    </div>
+    <div class="header-bottom">
+      <div class="divider"></div>
+      <span>Departamento de Inglés · Coordinación Pedagógica</span>
+      <div class="divider"></div>
+    </div>
+  </div>
+
+  <div class="title-section">
+    <div class="gold-bar"></div>
+    <span class="doc-type">Propuesta Institucional</span>
+    <h2>Transición de Certificaciones:<br>Trinity College → Cambridge Assessment</h2>
+    <h3>Propuesta de implementación progresiva · Junior School · Junio 2026</h3>
+  </div>
+
+  <div class="content">
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">📋</div>
+        <h4>Situación Actual</h4>
+      </div>
+      <p>El recorrido de certificaciones internacionales vigente en el colegio es el siguiente:</p>
+      <div class="path-grid">
+        <div class="path-card">
+          <div class="year">J3</div>
+          <div class="exam">GESE</div>
+          <div class="org">Trinity College</div>
+        </div>
+        <div class="path-card">
+          <div class="year">J6</div>
+          <div class="exam">ISE</div>
+          <div class="org">Trinity College</div>
+        </div>
+        <div class="path-card highlight">
+          <div class="year">M2</div>
+          <div class="exam">Preliminary for Schools</div>
+          <div class="org">Cambridge</div>
+        </div>
+        <div class="path-card highlight">
+          <div class="year">S1</div>
+          <div class="exam">First for Schools</div>
+          <div class="org">Cambridge</div>
+        </div>
+      </div>
+      <p>Se propone <strong>mantener el examen GESE en J3</strong> y avanzar hacia una trayectoria más alineada con las certificaciones de Cambridge en los años posteriores. La incorporación de una certificación Cambridge en Junior School favorecería una articulación más sólida entre ambos niveles, permitiendo una progresión más clara y gradual en el desarrollo de las competencias lingüísticas.</p>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">🔍</div>
+        <h4>Trabajo de Campo y Relevamiento de Nivel</h4>
+      </div>
+      <p>Con el objetivo de tomar una decisión fundamentada, se propone realizar un trabajo de campo que permita observar el nivel real de los alumnos y analizar la viabilidad de las distintas alternativas.</p>
+      <p><strong>Propuesta:</strong> Organizar y administrar mocks de Cambridge durante <strong>agosto de 2026</strong> en los siguientes cursos:</p>
+      <div class="mock-grid">
+        <div class="mock-card">
+          <div class="mock-icon">📝</div>
+          <div>
+            <div class="course-lbl">Curso</div>
+            <div class="course-name">Junior 4</div>
+            <div class="course-detail">Mock de <strong>Flyers</strong></div>
+          </div>
+        </div>
+        <div class="mock-card">
+          <div class="mock-icon">📝</div>
+          <div>
+            <div class="course-lbl">Curso</div>
+            <div class="course-name">Junior 5</div>
+            <div class="course-detail">Mock de <strong>Key for Schools</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">🎯</div>
+        <h4>Objetivos</h4>
+      </div>
+      <ul class="obj-list">
+        <li>Obtener información concreta sobre el nivel lingüístico de los alumnos.</li>
+        <li>Identificar fortalezas y áreas de mejora en cada grupo.</li>
+        <li>Analizar la distancia existente entre el nivel actual de los estudiantes y los requerimientos de Key for Schools.</li>
+        <li>Utilizar los resultados como insumo para la toma de decisiones y como retroalimentación para una implementación más eficaz.</li>
+      </ul>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">🔀</div>
+        <h4>Opciones para el Período de Transición</h4>
+      </div>
+
+      <!-- OPCIÓN 1 -->
+      <div class="option-card">
+        <div class="option-header">
+          <div class="option-num">1</div>
+          <h5>Implementación gradual según nivel de desempeño</h5>
+        </div>
+        <div class="option-body">
+          <div class="timeline">
+            <div class="tl-year">
+              <div class="tl-dot">2026</div>
+              <div class="tl-content">
+                <p>Capacitación de los educadores durante el segundo semestre (agosto–diciembre).</p>
+                <p>Revisión de materiales, planificación y criterios de evaluación.</p>
+              </div>
+            </div>
+            <div class="tl-year">
+              <div class="tl-dot">2027</div>
+              <div class="tl-content">
+                <div class="tl-sub">
+                  <div class="course">Junior 6 · 2.º Bimestre</div>
+                  <ul><li>Todos los alumnos rendirían Key for Schools.</li></ul>
+                </div>
+                <div class="tl-sub" style="margin-top:8px">
+                  <div class="course">Junior 5 · 4.º Bimestre</div>
+                  <ul>
+                    <li>Alumnos con nivel esperado → Key for Schools.</li>
+                    <li>Alumnos que necesiten consolidación → Flyers.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p style="margin-top:10px; font-size:13px; color:var(--gray);">Esta alternativa permite acompañar la diversidad de niveles mientras se realizan los ajustes curriculares necesarios. Requiere evaluación previa y agrupamientos dinámicos según desempeño.</p>
+        </div>
+      </div>
+
+      <!-- OPCIÓN 2 -->
+      <div class="option-card">
+        <div class="option-header">
+          <div class="option-num">2</div>
+          <h5>Implementación progresiva con traslado posterior a J5</h5>
+        </div>
+        <div class="option-body">
+          <div class="timeline">
+            <div class="tl-year">
+              <div class="tl-dot">2026</div>
+              <div class="tl-content">
+                <p>Capacitación de los educadores durante el segundo semestre (agosto–diciembre).</p>
+                <p>Revisión de materiales, planificación y criterios de evaluación.</p>
+              </div>
+            </div>
+            <div class="tl-year">
+              <div class="tl-dot">2027</div>
+              <div class="tl-content">
+                <div class="tl-sub">
+                  <div class="course">Junior 6</div>
+                  <ul><li>Implementación de Key for Schools.</li></ul>
+                </div>
+              </div>
+            </div>
+            <div class="tl-year">
+              <div class="tl-dot">2028</div>
+              <div class="tl-content">
+                <div class="tl-sub">
+                  <div class="course">Junior 6 · 2.º Bimestre</div>
+                  <ul><li>Todos los alumnos rendirían Key for Schools.</li></ul>
+                </div>
+                <div class="tl-sub" style="margin-top:8px">
+                  <div class="course">Junior 5 · 4.º Bimestre</div>
+                  <ul>
+                    <li>Alumnos con nivel esperado → Key for Schools.</li>
+                    <li>Alumnos que necesiten consolidación → Flyers.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">🔭</div>
+        <h4>Proyección a Futuro</h4>
+      </div>
+      <div class="projection-box">
+        <h5>Reorganización del recorrido de certificaciones</h5>
+        <p>La implementación de Key for Schools en J5 podría favorecer, a mediano plazo, una reorganización completa del recorrido. Al contar con una certificación Cambridge al finalizar Junior School, los alumnos dispondrían de más tiempo para consolidar las competencias necesarias para alcanzar el nivel B1, lo que podría posibilitar la implementación de <strong>Preliminary for Schools en M1</strong> en lugar de M2.</p>
+        <p>Esta progresión permitiría fortalecer la articulación entre niveles, optimizar los tiempos de preparación y ofrecer un recorrido más coherente y gradual.</p>
+        <div class="proj-flow">
+          <div class="proj-pill">J3 · GESE</div>
+          <span class="proj-arrow">→</span>
+          <div class="proj-pill highlight">J5 · Flyers / Key</div>
+          <span class="proj-arrow">→</span>
+          <div class="proj-pill highlight">J6 · Key for Schools</div>
+          <span class="proj-arrow">→</span>
+          <div class="proj-pill">M1 · Preliminary</div>
+          <span class="proj-arrow">→</span>
+          <div class="proj-pill">S1 · First</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <p>St. Matthew's College · Documento de circulación interna · 2026</p>
+    <div class="footer-bar"></div>
+    <p>Coordinación Pedagógica</p>
+  </div>
+
+</div>
+</body>
+</html>
